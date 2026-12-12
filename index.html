@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Azer Guides — Practical Digital Guides by Engineers</title>
+  <meta name="claude:search" content="A dark storefront website for Azer Guides, a shop selling practical digital guides such as an incinerator operation eBook in English and Arabic. Visitors browse guide cards, open a quick view, and add guides to a Payhip cart. Deep navy design with glowing blue glass crystals and a flame logo; like a modern product landing page." />
+  <meta name="description" content="Azer Guides: practical, plain-language digital guides written by a working engineer. Instant download, secure checkout by Payhip." />
+  <meta name="theme-color" content="#070d1c" />
+
+  <meta property="og:title" content="Azer Guides" />
+  <meta property="og:description" content="Practical digital guides written by a working engineer. Instant download." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://azerguides.click/" />
+  <meta property="og:image" content="https://azerguides.click/assets/img/logo.png" />
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <canvas id="crystal-field" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner glass">
+      <a href="#top" class="brand" aria-label="Azer Guides home">
+        <img src="assets/img/logo.png" alt="" class="brand__logo" width="40" height="40" />
+        <span class="brand__name">Azer<b>Guides</b></span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#guides">Guides</a>
+        <a href="#why">Why us</a>
+        <a href="#author">Author</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#guides" class="btn btn--glow btn--sm nav__cta">Shop guides</a>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__copy reveal">
+        <p class="eyebrow"><span class="dot"></span> Digital guides · Instant download</p>
+        <h1 class="hero__title">
+          Expert knowledge,<br />
+          <span class="text-crystal">cut like crystal.</span>
+        </h1>
+        <p class="hero__lead">
+          Clear, practical guides written by a working engineer — so you can operate, maintain and fix things with confidence. No fluff. Just what works on site.
+        </p>
+        <div class="hero__actions">
+          <a href="#guides" class="btn btn--glow">Explore the guides <span aria-hidden="true">→</span></a>
+          <a href="#" class="btn btn--ghost" data-store-link>Visit Payhip store</a>
+        </div>
+        <ul class="hero__trust">
+          <li><i class="ico ico--bolt"></i> Instant download</li>
+          <li><i class="ico ico--lock"></i> Secure checkout by Payhip</li>
+          <li><i class="ico ico--globe"></i> English &amp; Arabic</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal" aria-hidden="true">
+        <div class="prism" id="prism">
+          <svg class="gem" viewBox="0 0 400 440">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9fc2ff" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#2b4fb3" stop-opacity=".15"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6fe3ff" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#1a2f78" stop-opacity=".1"/>
+              </linearGradient>
+              <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#8a7dff" stop-opacity=".4"/>
+                <stop offset="1" stop-color="#cfe0ff" stop-opacity=".08"/>
+              </linearGradient>
+              <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d7e6ff" stop-opacity=".9"/>
+                <stop offset=".5" stop-color="#6fa0ff" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#6fe3ff" stop-opacity=".8"/>
+              </linearGradient>
+            </defs>
+            <!-- crown -->
+            <polygon points="120,40 280,40 340,130 60,130" fill="url(#g3)"/>
+            <polygon points="120,40 200,130 60,130" fill="url(#g1)"/>
+            <polygon points="280,40 340,130 200,130" fill="url(#g2)"/>
+            <polygon points="120,40 280,40 200,130" fill="url(#g1)" opacity=".6"/>
+            <!-- pavilion -->
+            <polygon points="60,130 200,130 200,410" fill="url(#g2)"/>
+            <polygon points="200,130 340,130 200,410" fill="url(#g1)"/>
+            <polygon points="60,130 130,130 200,410" fill="url(#g3)" opacity=".7"/>
+            <polygon points="270,130 340,130 200,410" fill="url(#g3)" opacity=".5"/>
+            <!-- edges -->
+            <g fill="none" stroke="url(#edge)" stroke-width="1.4" stroke-linejoin="round">
+              <polygon points="120,40 280,40 340,130 200,410 60,130"/>
+              <polyline points="60,130 340,130"/>
+              <polyline points="120,40 200,130 280,40"/>
+              <polyline points="60,130 120,40"/>
+              <polyline points="200,130 200,410"/>
+              <polyline points="130,130 200,410 270,130"/>
+            </g>
+            <polygon class="gem__shine" points="128,48 176,48 150,100" fill="#fff" opacity=".35"/>
+          </svg>
+          <div class="prism__core glass">
+            <img src="assets/img/logo.png" alt="" />
+          </div>
+          <div class="orbit orbit--1"><span class="shard"></span></div>
+          <div class="orbit orbit--2"><span class="shard shard--b"></span></div>
+          <div class="orbit orbit--3"><span class="shard shard--c"></span></div>
+          <div class="prism__floor"></div>
+        </div>
+        <div class="float-card glass float-card--a">
+          <span class="float-card__k">Format</span>
+          <span class="float-card__v">PDF · All devices</span>
+        </div>
+        <div class="float-card glass float-card--b">
+          <span class="float-card__k">Written by</span>
+          <span class="float-card__v">A field engineer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOPIC MARQUEE ============ -->
+    <div class="marquee" aria-label="Topics">
+      <div class="marquee__track">
+        <span>Incinerator operation</span><span>◆</span>
+        <span>Preventive maintenance</span><span>◆</span>
+        <span>Plant safety</span><span>◆</span>
+        <span>Waste management</span><span>◆</span>
+        <span>Smart home setup</span><span>◆</span>
+        <span>Home Wi-Fi networks</span><span>◆</span>
+        <span>CCTV &amp; cameras</span><span>◆</span>
+        <span>Troubleshooting</span><span>◆</span>
+        <span>Incinerator operation</span><span>◆</span>
+        <span>Preventive maintenance</span><span>◆</span>
+        <span>Plant safety</span><span>◆</span>
+        <span>Waste management</span><span>◆</span>
+        <span>Smart home setup</span><span>◆</span>
+        <span>Home Wi-Fi networks</span><span>◆</span>
+        <span>CCTV &amp; cameras</span><span>◆</span>
+        <span>Troubleshooting</span><span>◆</span>
+      </div>
+    </div>
+
+    <!-- ============ PRODUCTS ============ -->
+    <section class="section" id="guides">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> The collection</p>
+        <h2>Guides built from <span class="text-crystal">real field work</span></h2>
+        <p class="section__lead">Add several guides to your cart and check out once. Payment and download are handled securely by Payhip.</p>
+      </div>
+
+      <div class="filters reveal" role="tablist" aria-label="Filter guides">
+        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All guides</button>
+        <button class="chip" data-filter="engineering" role="tab" aria-selected="false">Engineering</button>
+        <button class="chip" data-filter="arabic" role="tab" aria-selected="false">العربية</button>
+        <button class="chip" data-filter="tech" role="tab" aria-selected="false">Home tech</button>
+      </div>
+
+      <div class="grid" id="product-grid"></div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section section--tight">
+      <div class="steps">
+        <div class="step glass reveal">
+          <span class="step__n">01</span>
+          <h3>Choose your guides</h3>
+          <p>Add one or several guides to your cart.</p>
+        </div>
+        <div class="step__line" aria-hidden="true"></div>
+        <div class="step glass reveal">
+          <span class="step__n">02</span>
+          <h3>Pay securely</h3>
+          <p>Checkout by card or PayPal through Payhip.</p>
+        </div>
+        <div class="step__line" aria-hidden="true"></div>
+        <div class="step glass reveal">
+          <span class="step__n">03</span>
+          <h3>Download instantly</h3>
+          <p>Your files arrive by email and on screen right away.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section class="section" id="why">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> Why Azer Guides</p>
+        <h2>Clarity you can <span class="text-crystal">act on today</span></h2>
+      </div>
+      <div class="features">
+        <article class="feature glass reveal tilt">
+          <div class="feature__icon"><i class="ico ico--hard"></i></div>
+          <h3>Written from the field</h3>
+          <p>Every guide comes from years on real plants and real installations — not from theory alone.</p>
+        </article>
+        <article class="feature glass reveal tilt">
+          <div class="feature__icon"><i class="ico ico--list"></i></div>
+          <h3>Checklists you can use</h3>
+          <p>Step-by-step procedures and checklists you can print and take straight to the job.</p>
+        </article>
+        <article class="feature glass reveal tilt">
+          <div class="feature__icon"><i class="ico ico--globe"></i></div>
+          <h3>English &amp; Arabic</h3>
+          <p>Key guides in both languages, so whole teams across the Gulf can learn from the same material.</p>
+        </article>
+        <article class="feature glass reveal tilt">
+          <div class="feature__icon"><i class="ico ico--bolt"></i></div>
+          <h3>Instant, any device</h3>
+          <p>Download right after purchase and read on your phone, tablet or laptop — online or offline.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ AUTHOR ============ -->
+    <section class="section" id="author">
+      <div class="author glass reveal">
+        <div class="author__visual">
+          <div class="author__ring"><img src="assets/img/logo.png" alt="Azer Guides logo" /></div>
+        </div>
+        <div class="author__copy">
+          <p class="eyebrow"><span class="dot"></span> Meet the author</p>
+          <h2>Azer Baballo</h2>
+          <p class="author__role">Mechanical Engineer · Founder of Azer Guides</p>
+          <p>
+            A mechanical engineering graduate with experience going back to 2007 — from metal smelting and coal power plants to incineration systems since 2010, and today smart home, network and CCTV work.
+          </p>
+          <p>
+            Azer Guides turns that hands-on experience into short, practical guides that help operators, technicians and homeowners get it right the first time.
+          </p>
+          <div class="stats">
+            <div class="stat"><b data-count="2007">2007</b><span>In industry since</span></div>
+            <div class="stat"><b data-count="2010">2010</b><span>Incineration since</span></div>
+            <div class="stat"><b>EN · AR</b><span>Guide languages</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> Questions</p>
+        <h2>Frequently <span class="text-crystal">asked</span></h2>
+      </div>
+      <div class="faq">
+        <details class="faq__item glass reveal">
+          <summary>How do I receive my guide?</summary>
+          <p>Right after payment, Payhip shows a download link on screen and emails it to you. You can download again from that email anytime.</p>
+        </details>
+        <details class="faq__item glass reveal">
+          <summary>Which payment methods are accepted?</summary>
+          <p>Checkout is handled by Payhip, which accepts major credit and debit cards and PayPal.</p>
+        </details>
+        <details class="faq__item glass reveal">
+          <summary>Can I buy several guides at once?</summary>
+          <p>Yes. Use “Add to cart” on each guide, then check out once from the cart.</p>
+        </details>
+        <details class="faq__item glass reveal">
+          <summary>What format are the guides in?</summary>
+          <p>Guides are PDF files that open on any phone, tablet or computer.</p>
+        </details>
+        <details class="faq__item glass reveal">
+          <summary>Do you offer guides for company training?</summary>
+          <p>Yes — get in touch for team copies or training use. <span data-contact-line></span></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section section--tight">
+      <div class="cta glass reveal">
+        <div class="cta__glow" aria-hidden="true"></div>
+        <h2>Start learning the <span class="text-crystal">right way</span> today.</h2>
+        <p>Pick a guide, check out in seconds, and have it on your device in under a minute.</p>
+        <a href="#guides" class="btn btn--glow">Browse the guides <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="#top" class="brand">
+        <img src="assets/img/logo.png" alt="" class="brand__logo" width="34" height="34" />
+        <span class="brand__name">Azer<b>Guides</b></span>
+      </a>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#guides">Guides</a>
+        <a href="#why">Why us</a>
+        <a href="#author">Author</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-store-link>Payhip store</a>
+        <a href="#" data-contact-link hidden>Contact</a>
+      </nav>
+      <p class="footer__note">© <span id="year"></span> Azer Guides · azerguides.click · Secure payments by Payhip</p>
+    </div>
+  </footer>
+
+  <!-- ============ QUICK VIEW ============ -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel glass" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" data-close aria-label="Close">×</button>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
