@@ -54,7 +54,7 @@
       return '<span class="btn btn--ghost is-disabled" aria-disabled="true" style="grid-column:1/-1">Coming soon to the store</span>';
     }
     var k = esc(p.payhipKey), href = "https://payhip.com/b/" + k;
-    return '<a href="' + href + '" class="btn btn--ghost ' + esc(CFG.cartButtonClass || "payhip-add-to-cart-button") + '" data-theme="none" data-product="' + k + '" data-add-cart><i class="ico ico--cart"></i> Add to cart</a>' +
+    return '<button type="button" class="btn btn--ghost" data-add-cart="' + esc(p.id) + '"><i class="ico ico--cart"></i> <span data-cart-label>Add to cart</span></button>' +
            '<a href="' + href + '" class="btn btn--glow payhip-buy-button" data-theme="none" data-product="' + k + '">Buy now</a>';
   }
 
@@ -117,17 +117,18 @@
         '<ul class="checks">' + (p.features || []).map(function (f) { return '<li><i class="ico ico--check"></i><span>' + esc(f) + "</span></li>"; }).join("") + "</ul>" +
         (p.price ? '<span class="price">' + esc(p.price) + "</span>" : "") +
         '<div class="card__actions">' + (p.payhipKey
-          ? '<button class="btn btn--ghost" data-proxy="cart"><i class="ico ico--cart"></i> Add to cart</button><button class="btn btn--glow" data-proxy="buy">Buy now</button>'
+          ? '<button type="button" class="btn btn--ghost" data-add-cart="' + esc(p.id) + '"><i class="ico ico--cart"></i> <span data-cart-label>Add to cart</span></button><button class="btn btn--glow" data-proxy="buy">Buy now</button>'
           : '<span class="btn btn--ghost is-disabled">Coming soon</span>') +
         "</div></div>";
-    // Modal buttons trigger the real Payhip buttons on the card
+    // Buy now in the modal triggers the real Payhip button on the card
     body.querySelectorAll("[data-proxy]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var target = card && card.querySelector(b.getAttribute("data-proxy") === "buy" ? ".payhip-buy-button" : "[data-add-cart]");
+        var target = card && card.querySelector(".payhip-buy-button");
         closeModal();
         if (target) setTimeout(function () { target.click(); }, 250);
       });
     });
+    syncCartButtons();
     lastFocus = document.activeElement;
     modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -141,9 +142,118 @@
   document.addEventListener("click", function (e) {
     var q = e.target.closest("[data-quick]"); if (q) openModal(+q.getAttribute("data-quick"));
     if (e.target.closest("[data-close]")) closeModal();
-    if (e.target.closest("[data-add-cart]")) toast("Added to cart — keep browsing or check out anytime.");
+    var add = e.target.closest("[data-add-cart]");
+    if (add) addToCart(add.getAttribute("data-add-cart"));
+    if (e.target.closest("[data-cart-open]")) openCart();
+    if (e.target.closest("[data-cart-close]")) closeCart();
+    var rm = e.target.closest("[data-cart-remove]");
+    if (rm) removeFromCart(rm.getAttribute("data-cart-remove"));
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (cartModal && cartModal.classList.contains("is-open")) closeCart();
+    else if (modal.classList.contains("is-open")) closeModal();
+  });
+
+  /* ---------- Cart (one copy of each guide, one Payhip checkout) ---------- */
+  var CART_KEY = "azerguides_cart";
+  var baseTitle = document.title;
+  var cartModal = document.getElementById("cart"), cartBody = document.getElementById("cart-body"), cartLastFocus;
+  function productById(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id && PRODUCTS[i].payhipKey) return PRODUCTS[i];
+    return null;
+  }
+  function readCart() {
+    var ids = [];
+    try { ids = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (err) { ids = []; }
+    if (!Array.isArray(ids)) ids = [];
+    // keep only real, buyable products, each once
+    return ids.filter(function (id, i) { return productById(id) && ids.indexOf(id) === i; });
+  }
+  var cart = readCart();
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (err) {}
+  }
+  function priceNumber(p) {
+    var n = parseFloat(String(p.price || "").replace(/[^0-9.]/g, ""));
+    return isNaN(n) ? 0 : n;
+  }
+  function money(n) { return "$" + n.toFixed(2); }
+  function checkoutUrl() {
+    // Payhip direct checkout for several products: /buy?cart_links[]=KEY&cart_links[]=KEY
+    return "https://payhip.com/buy?" + cart.map(function (id) {
+      return "cart_links[]=" + encodeURIComponent(productById(id).payhipKey);
+    }).join("&");
+  }
+  function addToCart(id) {
+    var p = productById(id); if (!p) return;
+    if (cart.indexOf(id) > -1) { toast("This guide is already in your cart. One copy is all you need."); return; }
+    cart.push(id); saveCart(); renderCart();
+    toast("Added to cart. Keep browsing or check out anytime.");
+  }
+  function removeFromCart(id) {
+    cart = cart.filter(function (c) { return c !== id; });
+    saveCart(); renderCart();
+  }
+  function syncCartButtons() {
+    document.querySelectorAll("[data-add-cart]").forEach(function (b) {
+      var inCart = cart.indexOf(b.getAttribute("data-add-cart")) > -1;
+      b.classList.toggle("is-added", inCart);
+      b.disabled = inCart;
+      b.setAttribute("aria-pressed", inCart ? "true" : "false");
+      var label = b.querySelector("[data-cart-label]");
+      if (label) label.textContent = inCart ? "In cart" : "Add to cart";
+    });
+  }
+  function renderCart() {
+    var n = cart.length;
+    document.querySelectorAll("[data-cart-count]").forEach(function (c) {
+      c.textContent = n; c.hidden = n === 0;
+    });
+    document.querySelectorAll("[data-cart-open]").forEach(function (b) {
+      b.setAttribute("aria-label", "Cart, " + n + (n === 1 ? " item" : " items"));
+      b.classList.toggle("has-items", n > 0);
+    });
+    document.title = (n ? "(" + n + ") " : "") + baseTitle;
+    syncCartButtons();
+    if (!cartBody) return;
+    if (!n) {
+      cartBody.innerHTML = '<p class="cart__empty">Your cart is empty. Add a guide to get started.</p>' +
+        '<button type="button" class="btn btn--ghost btn--full" data-cart-close>Browse the guides</button>';
+      return;
+    }
+    var total = 0;
+    var rows = cart.map(function (id) {
+      var p = productById(id); total += priceNumber(p);
+      return '<li class="cart__item">' +
+        '<div class="cart__info"><span class="cart__title">' + esc(p.title) + '</span><span class="cart__lang">' + esc(p.badge || p.language || "") + " · 1 copy</span></div>" +
+        '<span class="cart__price">' + esc(p.price || "") + "</span>" +
+        '<button type="button" class="cart__remove" data-cart-remove="' + esc(p.id) + '" aria-label="Remove ' + esc(p.title) + ' (' + esc(p.language || "") + ')">×</button>' +
+        "</li>";
+    }).join("");
+    cartBody.innerHTML = '<ul class="cart__list">' + rows + "</ul>" +
+      '<div class="cart__total"><span>Total</span><span class="price">' + money(total) + "</span></div>" +
+      '<p class="cart__note">You pay this total in one secure Payhip checkout. Payhip shows the final amount before you pay.</p>' +
+      '<a class="btn btn--glow btn--full" href="' + esc(checkoutUrl()) + '" data-cart-checkout>Check out on Payhip <span aria-hidden="true">→</span></a>';
+  }
+  function openCart() {
+    if (!cartModal) return;
+    if (modal.classList.contains("is-open")) closeModal();
+    renderCart();
+    cartLastFocus = document.activeElement;
+    cartModal.classList.add("is-open"); cartModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    cartModal.querySelector(".modal__close").focus();
+  }
+  function closeCart() {
+    if (!cartModal) return;
+    cartModal.classList.remove("is-open"); cartModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (cartLastFocus) cartLastFocus.focus();
+  }
+  // keep several open tabs in step
+  window.addEventListener("storage", function (e) { if (e.key === CART_KEY) { cart = readCart(); renderCart(); } });
+  renderCart();
 
   /* ---------- Toast ---------- */
   var toastEl = document.getElementById("toast"), toastT;
