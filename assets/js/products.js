@@ -6,7 +6,7 @@
 window.AZER_CONFIG = {
   // Your Payhip store page (shown on "Visit store" buttons).
   // Example: "https://payhip.com/AzerGuides"
-  storeUrl: "https://payhip.com/",
+  storeUrl: "https://payhip.com/AzerBaballo",
 
   // Contact email shown in the footer and FAQ. Leave "" to hide it.
   contactEmail: "",
@@ -38,8 +38,8 @@ window.AZER_PRODUCTS = [
     category: ["engineering"],
     format: "PDF eBook",
     pages: "30–40 pages",
-    price: "",
-    payhipKey: "",
+    price: "$12.99",
+    payhipKey: "Ob8Bk",
     image: "",
     hue: 22,
     badge: "English edition",
@@ -62,8 +62,8 @@ window.AZER_PRODUCTS = [
     category: ["engineering", "arabic"],
     format: "PDF eBook",
     pages: "30–40 pages",
-    price: "",
-    payhipKey: "",
+    price: "$12.99",
+    payhipKey: "x4Gan",
     image: "",
     hue: 200,
     badge: "Arabic edition",
