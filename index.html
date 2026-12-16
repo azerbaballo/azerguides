@@ -40,6 +40,10 @@
         <a href="#author">Author</a>
         <a href="#faq">FAQ</a>
       </nav>
+      <button type="button" class="nav__cart" data-cart-open aria-label="Cart, 0 items">
+        <i class="ico ico--cart"></i>
+        <span class="nav__cart-count" data-cart-count hidden>0</span>
+      </button>
       <a href="#guides" class="btn btn--glow btn--sm nav__cta">Shop guides</a>
       <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
@@ -314,6 +318,19 @@
     <div class="modal__panel glass" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="modal__close" data-close aria-label="Close">×</button>
       <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ CART ============ -->
+  <div class="modal modal--cart" id="cart" aria-hidden="true">
+    <div class="modal__backdrop" data-cart-close></div>
+    <div class="modal__panel glass cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <button class="modal__close" data-cart-close aria-label="Close cart">×</button>
+      <div class="cart__head">
+        <p class="eyebrow"><span class="dot"></span> Your cart</p>
+        <h3 id="cart-title">Ready to check out</h3>
+      </div>
+      <div class="cart__body" id="cart-body"></div>
     </div>
   </div>
 
