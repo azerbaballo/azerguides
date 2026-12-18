@@ -7,6 +7,9 @@
   var PRODUCTS = window.AZER_PRODUCTS || [];
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
+  var I18N = window.AZER_I18N || { lang: "en", t: function (k) { return k; }, apply: function () {}, onChange: function () {} };
+  function t(k) { return I18N.t(k); }
+  function isFree(p) { return /^\$?0+(\.0+)?$/.test(String(p.price || "").trim()); }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -40,9 +43,9 @@
 
   function coverHTML(p, extraClass) {
     var soon = !p.payhipKey;
-    var badge = p.badge ? '<span class="cover__badge' + (soon ? " cover__badge--soon" : "") + '">' + esc(soon && p.badge !== "Coming soon" ? "Coming soon" : p.badge) + "</span>" : "";
+    var badge = p.badge ? '<span class="cover__badge' + (soon ? " cover__badge--soon" : "") + '">' + esc(soon ? t("comingSoon") : p.badge) + "</span>" : "";
     var inner = p.image
-      ? '<img class="cover__img" src="' + esc(p.image) + '" alt="' + esc(p.title) + ' cover" loading="lazy" />'
+      ? '<img class="cover__img" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" />'
       : facets(p.id, p.hue || 210) +
         '<div class="cover__book"><span class="cover__brand">Azer Guides</span><span class="cover__title">' + esc(p.title) +
         '</span><span class="cover__lang">' + esc(p.language || "") + "</span></div>";
@@ -51,28 +54,32 @@
 
   function buyButtons(p) {
     if (!p.payhipKey) {
-      return '<span class="btn btn--ghost is-disabled" aria-disabled="true" style="grid-column:1/-1">Coming soon to the store</span>';
+      return '<span class="btn btn--ghost is-disabled" aria-disabled="true" style="grid-column:1/-1" data-t="comingSoon">' + esc(t("comingSoon")) + '</span>';
     }
     var k = esc(p.payhipKey), href = "https://payhip.com/b/" + k;
-    return '<button type="button" class="btn btn--ghost" data-add-cart="' + esc(p.id) + '"><i class="ico ico--cart"></i> <span data-cart-label>Add to cart</span></button>' +
-           '<a href="' + href + '" class="btn btn--glow payhip-buy-button" data-theme="none" data-product="' + k + '">Buy now</a>';
+    return '<button type="button" class="btn btn--ghost" data-add-cart="' + esc(p.id) + '"><i class="ico ico--cart"></i> <span data-cart-label>' + esc(t("addCart")) + '</span></button>' +
+           '<a href="' + href + '" class="btn btn--glow payhip-buy-button" data-theme="none" data-product="' + k + '" data-t="buyNow">' + esc(t("buyNow")) + '</a>';
   }
 
-  /* ---------- Render products ---------- */
+  /* ---------- Render products (all at once; language and filters only hide/show them) ---------- */
+  function priceHTML(p) {
+    if (isFree(p)) return '<span class="price" data-t="free">' + esc(t("free")) + "</span>";
+    if (p.price) return '<span class="price">' + esc(p.price) + "</span>";
+    return '<span class="price price--muted" data-t="seePrice">' + esc(t("seePrice")) + "</span>";
+  }
   var grid = document.getElementById("product-grid");
   if (grid) {
     grid.innerHTML = PRODUCTS.map(function (p, idx) {
-      var rtl = p.dir === "rtl";
-      var price = p.price ? '<span class="price">' + esc(p.price) + "</span>" : '<span class="price price--muted">' + (p.payhipKey ? "See price at checkout" : "Launching soon") + "</span>";
-      return '<article class="card glass reveal tilt" data-cat="' + esc((p.category || []).join(" ")) + '" data-idx="' + idx + '" style="transition-delay:' + (idx * 80) + 'ms">' +
+      var plang = p.lang === "ar" ? "ar" : "en";
+      return '<article class="card glass reveal tilt" lang="' + plang + '" dir="' + (plang === "ar" ? "rtl" : "ltr") + '" data-lang="' + plang + '" data-cat="' + esc((p.category || []).join(" ")) + '" data-idx="' + idx + '">' +
         '<div class="card__spot"></div>' + coverHTML(p) +
         '<div class="card__body">' +
-          '<div class="card__meta"><span class="tag">' + esc(p.format || "Digital") + '</span><span class="tag">' + esc(p.pages || "") + '</span><span class="tag' + (rtl ? " rtl" : "") + '">' + esc(p.language || "") + "</span></div>" +
+          '<div class="card__meta">' + [p.format, p.pages].filter(Boolean).map(function (x) { return '<span class="tag">' + esc(x) + "</span>"; }).join("") + "</div>" +
           '<h3 class="card__title">' + esc(p.title) + "</h3>" +
-          '<p class="card__sub"' + (rtl ? ' dir="rtl"' : "") + ">" + esc(p.subtitle) + "</p>" +
+          '<p class="card__sub">' + esc(p.subtitle) + "</p>" +
           '<p class="card__blurb">' + esc(p.blurb) + "</p>" +
           '<div class="card__foot">' +
-            '<div class="card__price-row">' + price + '<button class="linkbtn" data-quick="' + idx + '"><i class="ico ico--eye"></i> Quick view</button></div>' +
+            '<div class="card__price-row">' + priceHTML(p) + '<button class="linkbtn" data-quick="' + idx + '"><i class="ico ico--eye"></i> <span data-t="quickView">' + esc(t("quickView")) + '</span></button></div>' +
             '<div class="card__actions">' + buyButtons(p) + "</div>" +
           "</div>" +
         "</div></article>";
@@ -87,38 +94,69 @@
     document.body.appendChild(s);
   }
 
-  /* ---------- Filters (hide/show so Payhip bindings stay intact) ---------- */
-  var chips = document.querySelectorAll(".chip");
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chips.forEach(function (c) { c.classList.remove("is-active"); c.setAttribute("aria-selected", "false"); });
-      chip.classList.add("is-active"); chip.setAttribute("aria-selected", "true");
-      var f = chip.getAttribute("data-filter");
-      document.querySelectorAll(".card").forEach(function (card) {
-        var show = f === "all" || (" " + card.getAttribute("data-cat") + " ").indexOf(" " + f + " ") > -1;
-        card.classList.toggle("is-hidden", !show);
-        if (show) { card.classList.remove("is-in"); requestAnimationFrame(function () { card.classList.add("is-in"); }); }
-      });
+  /* ---------- Language + filters (hide/show so Payhip bindings stay intact) ---------- */
+  var CATS = ["ebooks", "templates", "calculators", "trading"];
+  var filtersEl = document.getElementById("filters");
+  var activeFilter = "all";
+  function cardsInLang() {
+    return Array.prototype.filter.call(document.querySelectorAll(".card"), function (c) { return c.getAttribute("data-lang") === I18N.lang; });
+  }
+  function hasCat(card, f) { return (" " + card.getAttribute("data-cat") + " ").indexOf(" " + f + " ") > -1; }
+  function buildFilters() {
+    if (!filtersEl) return;
+    var mine = cardsInLang();
+    var cats = CATS.filter(function (c) { return mine.some(function (card) { return hasCat(card, c); }); });
+    var list = ["all"].concat(cats);
+    filtersEl.setAttribute("aria-label", t("filterLabel"));
+    filtersEl.hidden = cats.length < 2;
+    filtersEl.innerHTML = list.map(function (c) {
+      var on = c === activeFilter;
+      return '<button class="chip' + (on ? " is-active" : "") + '" data-filter="' + c + '" role="tab" aria-selected="' + on + '">' + esc(t(c === "all" ? "all" : "cat_" + c)) + "</button>";
+    }).join("");
+  }
+  function showCards() {
+    document.querySelectorAll(".card").forEach(function (card) {
+      var inLang = card.getAttribute("data-lang") === I18N.lang;
+      var show = inLang && (activeFilter === "all" || hasCat(card, activeFilter));
+      card.classList.toggle("is-hidden", !show);
+      if (show) { card.classList.remove("is-in"); requestAnimationFrame(function () { card.classList.add("is-in"); }); }
     });
+  }
+  if (filtersEl) filtersEl.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip"); if (!chip) return;
+    activeFilter = chip.getAttribute("data-filter");
+    buildFilters(); showCards();
   });
+  function translateBits() {
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
+  }
+  function applyLang() {
+    I18N.apply();
+    document.title = t("title");
+    activeFilter = "all";
+    buildFilters(); showCards(); translateBits();
+    if (typeof renderCart === "function") renderCart();
+    fillContactAndYear();
+  }
 
   /* ---------- Quick view modal ---------- */
   var modal = document.getElementById("modal"), body = document.getElementById("modal-body"), lastFocus;
   function openModal(idx) {
     var p = PRODUCTS[idx]; if (!p) return;
-    var rtl = p.dir === "rtl";
+    var plang = p.lang === "ar" ? "ar" : "en";
     var card = document.querySelector('.card[data-idx="' + idx + '"]');
+    body.setAttribute("lang", plang); body.setAttribute("dir", plang === "ar" ? "rtl" : "ltr");
     body.innerHTML = coverHTML(p) +
       '<div class="modal__info">' +
-        '<p class="eyebrow"><span class="dot"></span> ' + esc(p.format || "Digital guide") + "</p>" +
+        '<p class="eyebrow"><span class="dot"></span> ' + esc(p.format || t("digital")) + "</p>" +
         '<h3 id="modal-title">' + esc(p.title) + "</h3>" +
-        '<p class="card__sub"' + (rtl ? ' dir="rtl"' : "") + ">" + esc(p.subtitle) + "</p>" +
+        '<p class="card__sub">' + esc(p.subtitle) + "</p>" +
         '<p class="card__blurb">' + esc(p.blurb) + "</p>" +
         '<ul class="checks">' + (p.features || []).map(function (f) { return '<li><i class="ico ico--check"></i><span>' + esc(f) + "</span></li>"; }).join("") + "</ul>" +
-        (p.price ? '<span class="price">' + esc(p.price) + "</span>" : "") +
+        priceHTML(p) +
         '<div class="card__actions">' + (p.payhipKey
-          ? '<button type="button" class="btn btn--ghost" data-add-cart="' + esc(p.id) + '"><i class="ico ico--cart"></i> <span data-cart-label>Add to cart</span></button><button class="btn btn--glow" data-proxy="buy">Buy now</button>'
-          : '<span class="btn btn--ghost is-disabled">Coming soon</span>') +
+          ? '<button type="button" class="btn btn--ghost" data-add-cart="' + esc(p.id) + '"><i class="ico ico--cart"></i> <span data-cart-label>' + esc(t("addCart")) + '</span></button><button class="btn btn--glow" data-proxy="buy">' + esc(t("buyNow")) + '</button>'
+          : '<span class="btn btn--ghost is-disabled">' + esc(t("comingSoon")) + '</span>') +
         "</div></div>";
     // Buy now in the modal triggers the real Payhip button on the card
     body.querySelectorAll("[data-proxy]").forEach(function (b) {
@@ -157,7 +195,6 @@
 
   /* ---------- Cart (one copy of each guide, one Payhip checkout) ---------- */
   var CART_KEY = "azerguides_cart";
-  var baseTitle = document.title;
   var cartModal = document.getElementById("cart"), cartBody = document.getElementById("cart-body"), cartLastFocus;
   function productById(id) {
     for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id && PRODUCTS[i].payhipKey) return PRODUCTS[i];
@@ -187,9 +224,9 @@
   }
   function addToCart(id) {
     var p = productById(id); if (!p) return;
-    if (cart.indexOf(id) > -1) { toast("This guide is already in your cart. One copy is all you need."); return; }
+    if (cart.indexOf(id) > -1) { toast(t("alreadyIn")); return; }
     cart.push(id); saveCart(); renderCart();
-    toast("Added to cart. Keep browsing or check out anytime.");
+    toast(t("added"));
   }
   function removeFromCart(id) {
     cart = cart.filter(function (c) { return c !== id; });
@@ -202,7 +239,7 @@
       b.disabled = inCart;
       b.setAttribute("aria-pressed", inCart ? "true" : "false");
       var label = b.querySelector("[data-cart-label]");
-      if (label) label.textContent = inCart ? "In cart" : "Add to cart";
+      if (label) label.textContent = inCart ? t("inCart") : t("addCart");
     });
   }
   function renderCart() {
@@ -211,30 +248,30 @@
       c.textContent = n; c.hidden = n === 0;
     });
     document.querySelectorAll("[data-cart-open]").forEach(function (b) {
-      b.setAttribute("aria-label", "Cart, " + n + (n === 1 ? " item" : " items"));
+      b.setAttribute("aria-label", t("cartItems")(n));
       b.classList.toggle("has-items", n > 0);
     });
-    document.title = (n ? "(" + n + ") " : "") + baseTitle;
+    document.title = (n ? "(" + n + ") " : "") + t("title");
     syncCartButtons();
     if (!cartBody) return;
     if (!n) {
-      cartBody.innerHTML = '<p class="cart__empty">Your cart is empty. Add a guide to get started.</p>' +
-        '<button type="button" class="btn btn--ghost btn--full" data-cart-close>Browse the guides</button>';
+      cartBody.innerHTML = '<p class="cart__empty">' + esc(t("cartEmpty")) + '</p>' +
+        '<button type="button" class="btn btn--ghost btn--full" data-cart-close>' + esc(t("browse")) + '</button>';
       return;
     }
     var total = 0;
     var rows = cart.map(function (id) {
       var p = productById(id); total += priceNumber(p);
-      return '<li class="cart__item">' +
-        '<div class="cart__info"><span class="cart__title">' + esc(p.title) + '</span><span class="cart__lang">' + esc(p.badge || p.language || "") + " · 1 copy</span></div>" +
-        '<span class="cart__price">' + esc(p.price || "") + "</span>" +
-        '<button type="button" class="cart__remove" data-cart-remove="' + esc(p.id) + '" aria-label="Remove ' + esc(p.title) + ' (' + esc(p.language || "") + ')">×</button>' +
+      return '<li class="cart__item" lang="' + (p.lang === "ar" ? "ar" : "en") + '">' +
+        '<div class="cart__info"><span class="cart__title">' + esc(p.title) + '</span><span class="cart__lang">' + esc(p.badge || "") + " · " + esc(t("oneCopy")) + "</span></div>" +
+        '<span class="cart__price">' + esc(isFree(p) ? t("free") : (p.price || "")) + "</span>" +
+        '<button type="button" class="cart__remove" data-cart-remove="' + esc(p.id) + '" aria-label="' + esc(t("remove")) + " " + esc(p.title) + '">×</button>' +
         "</li>";
     }).join("");
     cartBody.innerHTML = '<ul class="cart__list">' + rows + "</ul>" +
-      '<div class="cart__total"><span>Total</span><span class="price">' + money(total) + "</span></div>" +
-      '<p class="cart__note">You pay this total in one secure Payhip checkout. Payhip shows the final amount before you pay.</p>' +
-      '<a class="btn btn--glow btn--full" href="' + esc(checkoutUrl()) + '" data-cart-checkout>Check out on Payhip <span aria-hidden="true">→</span></a>';
+      '<div class="cart__total"><span>' + esc(t("total")) + '</span><span class="price">' + money(total) + "</span></div>" +
+      '<p class="cart__note">' + esc(t("cartNote")) + '</p>' +
+      '<a class="btn btn--glow btn--full" href="' + esc(checkoutUrl()) + '" data-cart-checkout>' + esc(t("checkout")) + ' <span aria-hidden="true">' + t("arrow") + '</span></a>';
   }
   function openCart() {
     if (!cartModal) return;
@@ -267,11 +304,18 @@
     a.href = CFG.storeUrl || "#guides";
     if (CFG.storeUrl) { a.target = "_blank"; a.rel = "noopener"; }
   });
-  if (CFG.contactEmail) {
-    document.querySelectorAll("[data-contact-link]").forEach(function (a) { a.href = "mailto:" + CFG.contactEmail; a.hidden = false; });
-    document.querySelectorAll("[data-contact-line]").forEach(function (s) { s.innerHTML = 'Email <a href="mailto:' + esc(CFG.contactEmail) + '">' + esc(CFG.contactEmail) + "</a>."; });
+  function fillContactAndYear() {
+    if (CFG.contactEmail) {
+      document.querySelectorAll("[data-contact-link]").forEach(function (a) { a.href = "mailto:" + CFG.contactEmail; a.hidden = false; });
+      document.querySelectorAll("[data-contact-line]").forEach(function (s) { s.innerHTML = (I18N.lang === "ar" ? "راسلنا على " : "Email ") + '<a href="mailto:' + esc(CFG.contactEmail) + '">' + esc(CFG.contactEmail) + "</a>."; });
+    }
+    var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
   }
-  var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+  fillContactAndYear();
+
+  /* ---------- Language: start in the saved language, and follow the switch ---------- */
+  applyLang();
+  I18N.onChange(function () { applyLang(); });
 
   /* ---------- Nav ---------- */
   var nav = document.querySelector(".nav"), burger = document.querySelector(".nav__burger");
