@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <script>try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("azerguides_lang");if(l==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>
 <body>
   <canvas id="crystal-field" aria-hidden="true"></canvas>
@@ -40,6 +41,7 @@
         <a href="#author">Author</a>
         <a href="#faq">FAQ</a>
       </nav>
+      <button type="button" class="lang-toggle" data-lang-toggle lang="ar" aria-label="Switch to Arabic">العربية</button>
       <button type="button" class="nav__cart" data-cart-open aria-label="Cart, 0 items">
         <i class="ico ico--cart"></i>
         <span class="nav__cart-count" data-cart-count hidden>0</span>
@@ -141,17 +143,17 @@
         <span>Preventive maintenance</span><span>◆</span>
         <span>Plant safety</span><span>◆</span>
         <span>Waste management</span><span>◆</span>
-        <span>Smart home setup</span><span>◆</span>
-        <span>Home Wi-Fi networks</span><span>◆</span>
-        <span>CCTV &amp; cameras</span><span>◆</span>
+        <span>SOP templates</span><span>◆</span>
+        <span>Operator logbooks</span><span>◆</span>
+        <span>Engineering calculators</span><span>◆</span>
         <span>Troubleshooting</span><span>◆</span>
         <span>Incinerator operation</span><span>◆</span>
         <span>Preventive maintenance</span><span>◆</span>
         <span>Plant safety</span><span>◆</span>
         <span>Waste management</span><span>◆</span>
-        <span>Smart home setup</span><span>◆</span>
-        <span>Home Wi-Fi networks</span><span>◆</span>
-        <span>CCTV &amp; cameras</span><span>◆</span>
+        <span>SOP templates</span><span>◆</span>
+        <span>Operator logbooks</span><span>◆</span>
+        <span>Engineering calculators</span><span>◆</span>
         <span>Troubleshooting</span><span>◆</span>
       </div>
     </div>
@@ -164,12 +166,7 @@
         <p class="section__lead">Add several guides to your cart and check out once. Payment and download are handled securely by Payhip.</p>
       </div>
 
-      <div class="filters reveal" role="tablist" aria-label="Filter guides">
-        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All guides</button>
-        <button class="chip" data-filter="engineering" role="tab" aria-selected="false">Engineering</button>
-        <button class="chip" data-filter="arabic" role="tab" aria-selected="false">العربية</button>
-        <button class="chip" data-filter="trading" role="tab" aria-selected="false">Trading tools</button>
-      </div>
+      <div class="filters reveal" id="filters" role="tablist" aria-label="Filter products"></div>
 
       <div class="grid" id="product-grid"></div>
     </section>
@@ -273,7 +270,7 @@
         </details>
         <details class="faq__item glass reveal">
           <summary>What format are the products in?</summary>
-          <p>Guides are PDF files that open on any phone, tablet or computer. The Mini 3TF EA is an .ex5 file for MetaTrader 5, with its license key sent within 24 hours of purchase.</p>
+          <p>Ebooks are PDF files that open on any phone, tablet or computer. SOPs are editable Word files, logbooks come as a printable PDF with an Excel workbook, and the calculators are Excel files. The Mini 3TF EA is an .ex5 file for MetaTrader 5, with its license key sent within 24 hours of purchase.</p>
         </details>
         <details class="faq__item glass reveal">
           <summary>Do you offer guides for company training?</summary>
@@ -337,6 +334,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/products.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
