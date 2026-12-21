@@ -98,6 +98,102 @@ window.AZER_PRODUCTS = [
     ]
   },
   {
+    id: "burn-time-calc-en",
+    lang: "en",
+    title: "Burn Time & Fuel Cost Calculator",
+    subtitle: "For incinerators · Excel",
+    category: ["calculators"],
+    format: "Excel",
+    pages: "7 tools",
+    price: "$29.99",
+    payhipKey: "Mcf1N",
+    image: PAYHIP_IMG + "o_1kac9iv2378i1lk91jeufp9gnh1f.png",
+    badge: "New · Excel tool",
+    blurb:
+      "How long should this load burn, and what will it cost? Type the weight and burn rate and get the timer setting, finish time, fuel, and cost per kilogram for your incinerator.",
+    features: [
+      "Built on the field rule: weight ÷ burn rate + 4 hours for the 4 burn states",
+      "Fuel, power and labour cost per burn, per kg, per month and per year",
+      "Works with diesel, LPG, natural gas and kerosene, in any currency",
+      "Batch planner for 14 loads and a printable timer chart",
+      "Calibration sheet finds your real burn rate from your own burns",
+      "Compare two setups with saving and payback",
+      "No macros. Licensed for one facility"
+    ]
+  },
+  {
+    id: "sizing-kit-en",
+    lang: "en",
+    title: "Incinerator Sizing & Selection Kit",
+    subtitle: "Sizing workbook + buyer's guide and RFQ",
+    category: ["calculators", "templates"],
+    format: "Excel + Word",
+    pages: "2 files",
+    price: "$34.99",
+    payhipKey: "DLV47",
+    image: PAYHIP_IMG + "o_1kac9k6dj1ij99toogrnv71ecd1k.png",
+    badge: "New · Buyer kit",
+    blurb:
+      "Buying an incinerator? Work out the capacity you really need, ask suppliers the right questions, and compare offers on facts and 10-year cost, not only on price.",
+    features: [
+      "Waste survey for 12 streams: weight, energy, moisture, volume",
+      "Required burn rate, load size and secondary chamber volume",
+      "Weighted scoring for 3 suppliers and a 10-year cost comparison",
+      "Editable request for quotation (Word)",
+      "40 questions to ask, red flags and contract points",
+      "Factory test, site test and 25-point site checklists",
+      "Preliminary sizing: the supplier and a qualified engineer must confirm the design"
+    ]
+  },
+  {
+    id: "training-kit-en",
+    lang: "en",
+    title: "Incinerator Operator Training Kit",
+    subtitle: "Slides, trainer guide, test & certificate",
+    category: ["templates"],
+    format: "PowerPoint + Word",
+    pages: "1-day course",
+    price: "$99.00",
+    payhipKey: "XiI4U",
+    image: PAYHIP_IMG + "o_1kac9lkbe1dqd1jd911q6b441cml1j.png",
+    badge: "New · Training",
+    blurb:
+      "Train your own operators in one day. Ready-to-teach slides with speaker notes, a trainer guide, a written test, a practical check and an editable certificate of completion.",
+    features: [
+      "25 editable slides in 6 modules, with speaker notes",
+      "Trainer guide with a one-day plan and group exercises",
+      "25-question test with answer key",
+      "15-point practical check at the machine",
+      "Attendance and refresher record",
+      "Editable certificate for in-house training, not a licence or accredited qualification",
+      "Licensed for one company to train its own staff"
+    ]
+  },
+  {
+    id: "boiler-furnace-pack-en",
+    lang: "en",
+    title: "Boiler & Furnace Maintenance Pack",
+    subtitle: "Excel workbook + printable checklists",
+    category: ["templates", "calculators"],
+    format: "Excel + PDF",
+    pages: "9 tools + 10 pages",
+    price: "$29.99",
+    payhipKey: "A9OK7",
+    image: PAYHIP_IMG + "o_1kac9m6915i57a767tq0lbld1k.png",
+    badge: "New · Maintenance",
+    blurb:
+      "Know what is due, what is out of limits and where you are losing fuel. A complete maintenance workbook and printable checklists for small and medium boilers and industrial furnaces.",
+    features: [
+      "48 maintenance jobs with due dates and overdue alerts",
+      "Boiler, water and furnace logs that flag readings outside your limits",
+      "Boiler efficiency and blowdown calculators with savings",
+      "Breakdown log with MTBF, MTTR and availability",
+      "Spare parts list with reorder alarm",
+      "10-page PDF: daily to yearly checks, refractory and burner records",
+      "Does not replace the statutory boiler inspection. Licensed for one facility"
+    ]
+  },
+  {
     id: "logbook-en",
     lang: "en",
     title: "Incinerator Operator Logbook & Checklists",
@@ -146,6 +242,53 @@ window.AZER_PRODUCTS = [
     ]
   },
   {
+    id: "incinerator-calc-pack-en",
+    lang: "en",
+    title: "Incinerator Calculator Pack",
+    subtitle: "8 Excel calculators for animal carcass incineration",
+    category: ["calculators"],
+    format: "Excel",
+    pages: "8 calculators",
+    price: "$29.00",
+    payhipKey: "LkOCq",
+    image: PAYHIP_IMG + "o_1ka6npb0h1ajersggkbjd1rk41f.png",
+    badge: "Excel tools",
+    blurb:
+      "Size it, fuel it, cost it. Eight Excel calculators for animal carcass incineration, and the practical companion to the ebook Burn It Right: Animal Carcasses.",
+    features: [
+      "Batch sizing and capacity, burn time and full cycle",
+      "Heat balance and fuel consumption for diesel, kerosene, LPG and natural gas",
+      "Combustion air, fan capacity, flue gas and stack size",
+      "Secondary-chamber residence time with a 2-second check",
+      "Ash and residue, and operating cost per kg",
+      "Works in Microsoft Excel and LibreOffice, no macros",
+      "Preliminary estimates only. Single-user licence"
+    ]
+  },
+  {
+    id: "maintenance-planner-2027-en",
+    lang: "en",
+    title: "2027 Maintenance Planner & KPI Tracker",
+    subtitle: "Excel planner for maintenance & reliability engineers",
+    category: ["templates"],
+    format: "Excel",
+    pages: "10 sheets",
+    price: "$19.00",
+    payhipKey: "SQL7V",
+    image: PAYHIP_IMG + "o_1kabj674ro0n5mp12e81rji041i.png",
+    badge: "2027",
+    blurb:
+      "Plan your whole maintenance year in one workbook: schedule preventive maintenance, track work orders and report KPIs without expensive CMMS software.",
+    features: [
+      "Annual calendar, monthly planner and weekly work order log for 2027",
+      "PM schedule with overdue flags",
+      "KPI dashboard: MTBF, MTTR and OEE calculated for you",
+      "Breakdown log, spare parts tracker and 2027 budget",
+      "Works in Microsoft Excel and LibreOffice, no macros",
+      "Single-user licence"
+    ]
+  },
+  {
     id: "calc-pack-en",
     lang: "en",
     title: "Mechanical Engineering Calculator Pack",
@@ -188,6 +331,48 @@ window.AZER_PRODUCTS = [
       "Annual energy use, running cost and specific energy (kWh/m³)",
       "Reference sheet with fluid densities and pipe roughness",
       "Preliminary engineering estimate only"
+    ]
+  },
+  {
+    id: "fuel-calc-free-en",
+    lang: "en",
+    title: "Incinerator Fuel Calculator",
+    subtitle: "Free Excel template",
+    category: ["calculators"],
+    format: "Excel",
+    pages: "Free sample",
+    price: "$0.00",
+    payhipKey: "MLbaO",
+    image: PAYHIP_IMG + "o_1ka6o3bue1u6a1su61esb1mn11v031f.png",
+    badge: "Free",
+    blurb:
+      "A free sample from the Incinerator Calculator Pack: work out the fuel for each batch in kg and litres, the average fuel rate and the fuel cost.",
+    features: [
+      "Fuel per batch, L/h, cost per batch and litres per kg",
+      "Reference sheet for diesel, kerosene, LPG and natural gas",
+      "Typical carcass moisture and ash ranges by animal type",
+      "Preliminary estimates only"
+    ]
+  },
+  {
+    id: "planner-2027-free-en",
+    lang: "en",
+    title: "2027 Maintenance Planner Sample",
+    subtitle: "Free January planner + KPI dashboard",
+    category: ["templates"],
+    format: "Excel",
+    pages: "Free sample",
+    price: "$0.00",
+    payhipKey: "LNrzp",
+    image: PAYHIP_IMG + "o_1kabjc15vrpg1klr1hkve8f1mf51g.png",
+    badge: "Free",
+    blurb:
+      "Try the 2027 Maintenance Planner & KPI Tracker before you buy, with the January planner and the full KPI dashboard.",
+    features: [
+      "January 2027 monthly planner",
+      "MTBF, MTTR and OEE calculated for you",
+      "Works in Microsoft Excel and LibreOffice, no macros",
+      "Single-user licence"
     ]
   },
   {
@@ -285,6 +470,102 @@ window.AZER_PRODUCTS = [
       "ملف Excel يحسب ساعات الحرق والوقود لكل كجم ونسبة الرماد",
       "يتابع مواعيد الصيانة ويُعدّ ملخصًا شهريًا مع رسم بياني لـ 12 شهرًا",
       "مرخّص للاستخدام في منشأة واحدة"
+    ]
+  },
+  {
+    id: "burn-time-calc-ar",
+    lang: "ar",
+    title: "حاسبة زمن الحرق وتكلفة الوقود",
+    subtitle: "للمحارق · ملف Excel",
+    category: ["calculators"],
+    format: "Excel",
+    pages: "7 أدوات",
+    price: "$29.99",
+    payhipKey: "1UjvM",
+    image: PAYHIP_IMG + "o_1kac9nraj4sds5u1772vte1d2d1f.png",
+    badge: "جديد · أداة Excel",
+    blurb:
+      "كم يجب أن تستغرق هذه الحمولة وكم ستكلف؟ اكتب الوزن ومعدل الحرق لتحصل على ضبط المؤقت ووقت الانتهاء والوقود والتكلفة لكل كيلوجرام.",
+    features: [
+      "مبنية على القاعدة الميدانية: الوزن ÷ معدل الحرق + 4 ساعات لمراحل الحرق الأربع",
+      "تكلفة الوقود والكهرباء والعمالة لكل حرق ولكل كجم وشهريًا وسنويًا",
+      "تدعم الديزل والغاز المسال والغاز الطبيعي والكيروسين وبأي عملة",
+      "مخطط لـ 14 دفعة وجدول مؤقت للطباعة",
+      "ورقة معايرة تستخرج معدل الحرق الفعلي من عملياتك",
+      "مقارنة خيارين مع التوفير وفترة الاسترداد",
+      "دون وحدات ماكرو. مرخّصة لمنشأة واحدة"
+    ]
+  },
+  {
+    id: "sizing-kit-ar",
+    lang: "ar",
+    title: "حقيبة اختيار المحرقة وتحديد سعتها",
+    subtitle: "ملف حساب السعة ودليل المشتري وطلب السعر",
+    category: ["calculators", "templates"],
+    format: "Excel + Word",
+    pages: "ملفان",
+    price: "$34.99",
+    payhipKey: "dVlOK",
+    image: PAYHIP_IMG + "o_1kac9odnbg4k1njgu4t1hmpv7c1k.png",
+    badge: "جديد · للمشترين",
+    blurb:
+      "هل ستشتري محرقة؟ احسب السعة التي تحتاجها فعلًا، واطرح الأسئلة الصحيحة على الموردين، وقارن العروض بالحقائق وبتكلفة 10 سنوات لا بالسعر وحده.",
+    features: [
+      "مسح 12 نوعًا من النفايات: الوزن والطاقة والرطوبة والحجم",
+      "معدل الحرق المطلوب وحجم الدفعة وحجم الحجرة الثانوية",
+      "تقييم موزون لثلاثة موردين ومقارنة تكلفة 10 سنوات",
+      "نموذج طلب عرض سعر قابل للتعديل (Word)",
+      "40 سؤالًا وعلامات تحذير ونقاط للعقد",
+      "قوائم اختبار المصنع والموقع و25 فحصًا للموقع",
+      "تحديد أولي: يجب أن يؤكد التصميم المورد ومهندس مؤهل"
+    ]
+  },
+  {
+    id: "training-kit-ar",
+    lang: "ar",
+    title: "حقيبة تدريب مشغّلي المحارق",
+    subtitle: "شرائح ودليل مدرب واختبار وشهادة",
+    category: ["templates"],
+    format: "PowerPoint + Word",
+    pages: "دورة ليوم واحد",
+    price: "$99.00",
+    payhipKey: "HJ3b6",
+    image: PAYHIP_IMG + "o_1kac9p09m1v6mj2b1cot17r516531m.png",
+    badge: "جديد · تدريب",
+    blurb:
+      "درّب مشغّليك بنفسك في يوم واحد: شرائح جاهزة مع ملاحظات المتحدث ودليل للمدرب واختبار كتابي وتقييم عملي وشهادة إتمام قابلة للتعديل.",
+    features: [
+      "25 شريحة قابلة للتعديل في 6 وحدات مع ملاحظات المتحدث",
+      "دليل المدرب مع خطة يوم واحد وتمارين جماعية",
+      "اختبار من 25 سؤالًا مع نموذج الإجابة",
+      "تقييم عملي من 15 بندًا عند المحرقة",
+      "سجل الحضور والتدريب التنشيطي",
+      "شهادة قابلة للتعديل للتدريب الداخلي، وليست رخصة أو مؤهلًا معتمدًا",
+      "مرخّصة لشركة واحدة لتدريب موظفيها"
+    ]
+  },
+  {
+    id: "boiler-furnace-pack-ar",
+    lang: "ar",
+    title: "حقيبة صيانة الغلايات والأفران",
+    subtitle: "ملف Excel وقوائم فحص للطباعة",
+    category: ["templates", "calculators"],
+    format: "Excel + PDF",
+    pages: "9 أدوات + 10 صفحات",
+    price: "$29.99",
+    payhipKey: "7QcCU",
+    image: PAYHIP_IMG + "o_1kac9pildp0t1h3g1cpq16aomrd1k.png",
+    badge: "جديد · صيانة",
+    blurb:
+      "اعرف ما هو مستحق وما تجاوز الحدود وأين يضيع الوقود. ملف صيانة متكامل وقوائم فحص للطباعة للغلايات الصغيرة والمتوسطة والأفران الصناعية.",
+    features: [
+      "48 عمل صيانة مع المواعيد وتنبيهات التأخير",
+      "سجلات الغلاية والمياه والفرن مع تنبيه عند تجاوز حدودك",
+      "حاسبتا كفاءة الغلاية والتصريف مع حساب التوفير",
+      "سجل الأعطال مع MTBF وMTTR والتوافر",
+      "قائمة قطع الغيار مع تنبيه إعادة الطلب",
+      "ملف PDF من 10 صفحات: فحوصات يومية إلى سنوية وسجلات البطانة والحارق",
+      "لا تغني عن الفحص النظامي للغلاية. مرخّصة لمنشأة واحدة"
     ]
   }
 ];
