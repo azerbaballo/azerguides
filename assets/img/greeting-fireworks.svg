@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071028"/><stop offset="1" stop-color="#1b3a6b"/></linearGradient></defs>
+<rect width="1600" height="1200" fill="url(#bg)"/>
+<g stroke-width="5" stroke-linecap="round">
+<g stroke="#ffd782"><path d="M300 260 L180 140M300 260 L300 90M300 260 L430 150M300 260 L140 280M300 260 L470 290M300 260 L210 400M300 260 L410 390"/></g>
+<g stroke="#ff5a76"><path d="M1250 220 L1130 110M1250 220 L1250 60M1250 220 L1380 120M1250 220 L1090 250M1250 220 L1420 260M1250 220 L1160 370M1250 220 L1360 360"/></g>
+<g stroke="#5ad1ff"><path d="M790 170 L700 80M790 170 L790 40M790 170 L890 85M790 170 L660 190M790 170 L930 200"/></g>
+</g>
+<g fill="#ffffff"><circle cx="180" cy="140" r="10"/><circle cx="430" cy="150" r="10"/><circle cx="1130" cy="110" r="10"/><circle cx="1380" cy="120" r="10"/><circle cx="700" cy="80" r="9"/><circle cx="890" cy="85" r="9"/><circle cx="120" cy="520" r="6"/><circle cx="1480" cy="500" r="6"/><circle cx="520" cy="430" r="6"/><circle cx="1060" cy="420" r="6"/></g>
+<rect x="220" y="470" width="1160" height="520" rx="44" fill="#0a1432" fill-opacity="0.82" stroke="#ffd782" stroke-width="5"/>
+<text x="800" y="620" text-anchor="middle" font-family="Georgia,serif" font-size="96" fill="#ffffff">Merry Christmas</text>
+<text x="800" y="735" text-anchor="middle" font-family="Georgia,serif" font-size="96" fill="#ffd782">&amp; Happy New Year!</text>
+<text x="800" y="845" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" fill="#eef2ff">Fireworks greeting card</text>
+<text x="800" y="920" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" fill="#ffd782">Personalised • Send by email or WhatsApp</text>
+</svg>

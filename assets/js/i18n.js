@@ -30,7 +30,7 @@ window.AZER_I18N = (function () {
       checkout: "Check out on Payhip", arrow: "→",
       cartItems: function (n) { return "Cart, " + n + (n === 1 ? " item" : " items"); },
       all: "All", cat_ebooks: "Ebooks", cat_templates: "Templates & logbooks",
-      cat_calculators: "Engineering calculators", cat_trading: "Trading tools",
+      cat_calculators: "Engineering calculators", cat_greetings: "Digital greeting cards", cat_trading: "Trading tools",
       filterLabel: "Filter products",
       title: "Azer Guides — Practical Digital Guides by Engineers"
     },
@@ -46,7 +46,7 @@ window.AZER_I18N = (function () {
       checkout: "ادفع عبر Payhip", arrow: "←",
       cartItems: function (n) { return "السلة، " + n + (n === 1 ? " منتج" : " منتجات"); },
       all: "الكل", cat_ebooks: "الكتب", cat_templates: "النماذج والسجلات",
-      cat_calculators: "الحاسبات الهندسية", cat_trading: "أدوات التداول",
+      cat_calculators: "الحاسبات الهندسية", cat_greetings: "بطاقات التهنئة الرقمية", cat_trading: "أدوات التداول",
       filterLabel: "تصفية المنتجات",
       title: "Azer Guides — أدلة ونماذج رقمية عملية من مهندس ميداني"
     }

@@ -95,7 +95,7 @@
   }
 
   /* ---------- Language + filters (hide/show so Payhip bindings stay intact) ---------- */
-  var CATS = ["ebooks", "templates", "calculators", "trading"];
+  var CATS = ["ebooks", "templates", "calculators", "greetings", "trading"];
   var filtersEl = document.getElementById("filters");
   var activeFilter = "all";
   function cardsInLang() {

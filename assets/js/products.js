@@ -20,7 +20,7 @@ window.AZER_CONFIG = {
       Leave "" and the card shows "Coming soon" with the buttons turned off.
   - price: text shown on the card, e.g. "$12.99". "$0.00" shows as Free.
   - image: cover image (a path in assets/img or a full https link).
-  - category: one or more of "ebooks", "templates", "calculators", "trading".
+  - category: one or more of "ebooks", "templates", "calculators", "greetings", "trading".
       The filter buttons above the products only show categories that have products.
 */
 var PAYHIP_IMG = "https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/";
@@ -373,6 +373,49 @@ window.AZER_PRODUCTS = [
       "MTBF, MTTR and OEE calculated for you",
       "Works in Microsoft Excel and LibreOffice, no macros",
       "Single-user licence"
+    ]
+  },
+  {
+    id: "fireworks-greeting-en",
+    lang: "en",
+    title: "Christmas & New Year Fireworks Greeting Card",
+    subtitle: "Personalised digital card to send by email or WhatsApp",
+    category: ["greetings"],
+    format: "HTML card",
+    pages: "Unlimited cards",
+    price: "$9.00",
+    payhipKey: "7SDrt",
+    image: "assets/img/greeting-fireworks.svg",
+    badge: "New · Greeting card",
+    blurb:
+      "Send a greeting that bursts into fireworks when opened. Type the receiver's name, your name and your message, download the personalised card, and send it by email, WhatsApp or Messenger.",
+    features: [
+      "Fireworks, snow and your greeting play automatically when the receiver opens the card",
+      "Shows the receiver's name and your name as sender",
+      "Works in any browser on phone or computer — no app, internet or account needed for the receiver",
+      "Create unlimited personalised cards for family, friends, clients and colleagues",
+      "Single-user licence: please do not resell or share the generator file"
+    ]
+  },
+  {
+    id: "fireworks-greeting-free-en",
+    lang: "en",
+    title: "Fireworks Greeting Sample",
+    subtitle: "Free Christmas & New Year sample — personalisation locked",
+    category: ["greetings"],
+    format: "HTML card",
+    pages: "Free sample",
+    price: "$0.00",
+    payhipKey: "RxHpz",
+    image: "assets/img/greeting-fireworks.svg",
+    badge: "Free",
+    blurb:
+      "Try the fireworks greeting free. The sample shows the animation and greeting exactly as your receiver will see them, with sample names and personalisation locked.",
+    features: [
+      "Full fireworks and snow animation",
+      "Names fixed as Sample Receiver and Sample Sender",
+      "Buy the full version to add any names and your own message",
+      "Opens in any browser, no app needed"
     ]
   },
   {
