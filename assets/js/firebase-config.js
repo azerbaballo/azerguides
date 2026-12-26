@@ -24,8 +24,10 @@ export const firebaseConfig = {
   appId: "1:607582096486:web:016e79c3e88a78683031a7"
 };
 
-/* Login-alert mailer (Google Apps Script web app). Leave "" to switch alerts off. */
-export const LOGIN_ALERT_URL = "";
+/* Azer Guides mailer (Google Apps Script web app): branded verify / reset / sign-in alert emails.
+   Leave "" to fall back to Firebase's plain emails. */
+export const MAILER_URL = "https://script.google.com/macros/s/AKfycby9AE1auuFpW3KPUX1Hn2KaOlp3XeASWvn_TmqOVI_0FH2tXT2lsrgVqzi5t5bznpdr/exec";
+export const LOGIN_ALERT_URL = MAILER_URL;
 
 /* The site's own pages */
 export const SITE_URL = "https://azerguides.click/";

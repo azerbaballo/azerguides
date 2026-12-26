@@ -2,8 +2,8 @@
    AZER GUIDES — shared account helpers (EN / AR)
    ========================================================= */
 import {
-  auth, db, LOGIN_ALERT_URL, firebaseConfig,
-  addDoc, collection, doc, updateDoc, serverTimestamp
+  auth, db, MAILER_URL, ACTION_URL, firebaseConfig,
+  addDoc, collection, doc, updateDoc, serverTimestamp, sendEmailVerification, sendPasswordResetEmail
 } from "./firebase-config.js";
 
 /* ---------- language ---------- */
@@ -182,17 +182,41 @@ export async function recordLogin(user, event) {
   return where;
 }
 
+/* ---------- account emails (branded, with a button) ---------- */
+async function callMailer(payload) {
+  var r = await fetch(MAILER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+  var j = await r.json();
+  if (!j || !j.ok) throw new Error("mailer " + ((j && j.why) || r.status));
+  return j;
+}
+
 export async function sendLoginAlert(user, where, ua, event) {
-  if (!LOGIN_ALERT_URL) return;
+  if (!MAILER_URL) return;
   try {
     var token = await user.getIdToken();
-    await fetch(LOGIN_ALERT_URL, {
-      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ idToken: token, apiKey: firebaseConfig.apiKey, event: event, ip: where.ip, country: where.country,
-        city: where.city, region: where.region, userAgent: ua, lang: currentLang(),
-        time: new Date().toISOString(), tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "") })
-    });
+    await callMailer({ action: "alert", idToken: token, event: event, ip: where.ip, country: where.country,
+      city: where.city, region: where.region, userAgent: ua, lang: currentLang(),
+      time: new Date().toISOString(), tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "") });
   } catch (e) { console.warn("[auth] login alert not sent"); }
+}
+
+/* "Verify my email" — the mailer's button email, or Firebase's own email as a fallback */
+export async function mailVerify(user) {
+  if (MAILER_URL) {
+    try { await callMailer({ action: "verify", idToken: await user.getIdToken(), lang: currentLang() }); return; }
+    catch (e) { console.warn("[auth] mailer verify failed, using Firebase email"); }
+  }
+  await sendEmailVerification(user, { url: ACTION_URL.replace("auth-action.html", "account.html") });
+}
+
+/* "Set a new password" — same answer whether or not the email is registered */
+export async function mailReset(email) {
+  if (MAILER_URL) {
+    try { await callMailer({ action: "reset", email: email, lang: currentLang() }); return; }
+    catch (e) { console.warn("[auth] mailer reset failed, using Firebase email"); }
+  }
+  auth.languageCode = currentLang();
+  await sendPasswordResetEmail(auth, email, { url: ACTION_URL, handleCodeInApp: true });
 }
 
 export function fmtDate(ts) {

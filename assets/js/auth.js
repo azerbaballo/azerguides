@@ -10,7 +10,7 @@ import {
 } from "./firebase-config.js";
 import {
   T, esc, currentLang, countryOptions, countryName, EMAIL_RE, pwOK, pwScore, mobileOK, normMobile,
-  zipOK, ageOK, errText, recordLogin
+  zipOK, ageOK, errText, recordLogin, mailVerify, mailReset
 } from "./auth-common.js";
 
 var state = { user: null, ready: false, view: "login", pending: null, busy: false };
@@ -222,7 +222,7 @@ async function doSignup(form) {
     };
     await setDoc(doc(db, "users", u.uid), profile);
     try { await updateProfile(u, { displayName: d.firstName + " " + d.lastName }); } catch (e) {}
-    try { await sendEmailVerification(u, { url: ACTION_URL.replace("auth-action.html", "account.html") }); } catch (e) {}
+    try { await mailVerify(u); } catch (e) {}
     recordLogin(u, "signup");
     navButton();
     close(true); toast(T("accountCreated")); runPending();
@@ -235,8 +235,7 @@ async function doForgot(form) {
   if (!setErr(form, "fp-email", !email ? "err_required" : !EMAIL_RE.test(email) ? "err_email" : "")) return;
   setBusy(form, true); setMsg(form, "");
   try {
-    auth.languageCode = currentLang();
-    await sendPasswordResetEmail(auth, email, { url: ACTION_URL, handleCodeInApp: true });
+    await mailReset(email);
     setMsg(form, T("linkSent"), true);
   } catch (e) {
     if (/too-many-requests|network/.test((e && e.code) || "")) setMsg(form, errText(e));

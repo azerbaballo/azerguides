@@ -6,7 +6,7 @@ import {
   doc, getDoc, updateDoc, collection, getDocs, query, where, limit, serverTimestamp
 } from "./firebase-config.js";
 import {
-  T as T0, esc, currentLang, countryOptions, countryName, mobileOK, normMobile, zipOK, fmtDate, deviceName, recordLogin
+  T as T0, esc, currentLang, countryOptions, countryName, mobileOK, normMobile, zipOK, fmtDate, deviceName, recordLogin, mailVerify, mailReset
 } from "./auth-common.js";
 
 const PX = {
@@ -113,10 +113,10 @@ app.addEventListener("click", async function (e) {
   var a = b.getAttribute("data-act");
   if (a === "edit") { editing = true; render(); }
   else if (a === "cancel") { editing = false; render(); }
-  else if (a === "verify") { try { await sendEmailVerification(user, { url: ACTION_URL.replace("auth-action.html", "account.html") }); toast(T("verifySent")); } catch (er) { toast(T("err_many")); } }
+  else if (a === "verify") { try { await mailVerify(user); toast(T("verifySent")); } catch (er) { toast(T("err_many")); } }
   else if (a === "pw") {
     b.disabled = true;
-    try { auth.languageCode = currentLang(); await sendPasswordResetEmail(auth, user.email, { url: ACTION_URL, handleCodeInApp: true }); toast(T("pwLinkSent")); }
+    try { await mailReset(user.email); toast(T("pwLinkSent")); }
     catch (er) { toast(T("err_many")); }
     setTimeout(function () { b.disabled = false; }, 30000);
   }
