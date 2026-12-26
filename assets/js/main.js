@@ -139,6 +139,21 @@
     fillContactAndYear();
   }
 
+  /* ---------- Buying needs an account: log in first, then carry on ---------- */
+  var GATED = ".payhip-buy-button, [data-proxy], [data-add-cart], [data-cart-checkout]";
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(GATED); if (!b) return;
+    var A = window.AZER_AUTH;
+    if (A && A.user) return; // logged in: let the click through
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    var again = function () { if (document.body.contains(b)) b.click(); };
+    if (A && A.open) {
+      if (cartModal && cartModal.classList.contains("is-open")) closeCart();
+      if (modal.classList.contains("is-open")) closeModal();
+      A.open("login", again);
+    } else { window.__authWanted = again; }
+  }, true);
+
   /* ---------- Quick view modal ---------- */
   var modal = document.getElementById("modal"), body = document.getElementById("modal-body"), lastFocus;
   function openModal(idx) {
