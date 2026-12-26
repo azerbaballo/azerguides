@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account — Azer Guides</title>
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#070d1c" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/auth.css" />
+  <script>try{var q=new URLSearchParams(location.search),l=q.get("lang")||localStorage.getItem("azerguides_lang");if(l==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="nav is-scrolled">
+    <div class="nav__inner glass">
+      <a href="index.html" class="brand" aria-label="Azer Guides home">
+        <img src="assets/img/logo.png" alt="" class="brand__logo" width="40" height="40" />
+        <span class="brand__name">Azer<b>Guides</b></span>
+      </a>
+      <span style="margin-inline-start:auto"></span>
+      <button type="button" class="lang-toggle" data-lang-toggle lang="ar">العربية</button>
+    </div>
+  </header>
+  <main class="page page--narrow">
+    <div class="panel glass" id="app" aria-live="polite"><p class="muted">…</p></div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script type="module" src="assets/js/auth-action.js"></script>
+</body>
+</html>

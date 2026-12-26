@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Azer Guides</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#070d1c" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="nav is-scrolled">
+    <div class="nav__inner glass">
+      <a href="index.html" class="brand" aria-label="Azer Guides home">
+        <img src="assets/img/logo.png" alt="" class="brand__logo" width="40" height="40" />
+        <span class="brand__name">Azer<b>Guides</b></span>
+      </a>
+      <span style="margin-inline-start:auto"></span>
+      <span class="pill pill--admin">Admin</span>
+      <a href="account.html" class="btn btn--ghost btn--sm">My account</a>
+    </div>
+  </header>
+  <main class="page" id="app" aria-live="polite"><p class="muted">Checking admin access…</p></main>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__bg" data-close></div>
+    <aside class="drawer__panel glass" role="dialog" aria-modal="true" aria-labelledby="dr-title">
+      <button class="drawer__close" data-close aria-label="Close">×</button>
+      <div id="drawer-body"></div>
+    </aside>
+  </div>
+  <div class="modal" id="confirm" aria-hidden="true">
+    <div class="modal__backdrop" data-cancel></div>
+    <div class="modal__panel glass" role="alertdialog" aria-modal="true" aria-labelledby="cf-title" style="width:min(440px,100%);padding:28px">
+      <h2 id="cf-title" style="font-size:1.3rem;margin-bottom:10px">Delete this profile?</h2>
+      <p class="muted" id="cf-text"></p>
+      <div class="actions"><button class="btn btn--ghost btn--sm" data-cancel>Cancel</button><button class="btn btn--glow btn--sm" data-yes>Delete profile</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>
