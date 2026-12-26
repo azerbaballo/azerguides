@@ -34,7 +34,7 @@ export const SITE_URL = "https://azerguides.click/";
 export const ACTION_URL = "https://azerguides.click/auth-action.html";
 
 /* Admin accounts — at most 2 Firebase user IDs (UIDs). Must match the list in the Firestore security rules. */
-export const ADMIN_UIDS = [];
+export const ADMIN_UIDS = ["o8gZiJBIVIgzXIaKFcCYsNeOBL43"];
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
